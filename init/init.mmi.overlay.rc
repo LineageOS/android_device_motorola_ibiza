@@ -1,5 +1,27 @@
 import /vendor/etc/init/hw/init.vendor.nxpnfc.rc
 
+service vendor.ident-fps-overlay-sh /vendor/bin/init.oem.fingerprint.overlay.sh
+    class core
+    user root
+    group drmrpc system
+    oneshot
+    disabled
+
+on post-fs-data
+    exec_start vendor.ident-fps-overlay-sh
+    chown system system /dev/fpsensor
+    chmod 0660 /dev/fpsensor
+
+on boot
+    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -r -d /vendor/lib/modules/${ro.vendor.mot.gki.path} nova_0flash_mmi chipone_tddi_mmi
+    insmod /vendor/lib/modules/${ro.vendor.mot.gki.path}/nova_0flash_mmi.ko
+    insmod /vendor/lib/modules/${ro.vendor.mot.gki.path}/chipone_tddi_mmi.ko
+    insmod /vendor/lib/modules/${ro.vendor.mot.gki.path}/nfc_i2c.ko
+
+    # touch
+    chown system system /sys/class/touchscreen/primary/gesture
+    chmod 0660 /sys/class/touchscreen/primary/gesture
+
 on late-init
     insmod /vendor/lib/modules/${ro.vendor.mot.gki.path}/qpnp_adaptive_charge.ko
     insmod /vendor/lib/modules/${ro.vendor.mot.gki.path}/mmi-smbcharger-iio.ko
@@ -7,3 +29,11 @@ on late-init
 on charger
     insmod /vendor/lib/modules/${ro.vendor.mot.gki.path}/qpnp_adaptive_charge.ko
     insmod /vendor/lib/modules/${ro.vendor.mot.gki.path}/mmi-smbcharger-iio.ko
+
+on property:dev.bootcomplete=1 && property:ro.vendor.hw.ram=4GB
+    write /sys/block/${dev.mnt.dev.root}/queue/read_ahead_kb 128
+    write /sys/block/${dev.mnt.dev.system_ext}/queue/read_ahead_kb 128
+    write /sys/block/${dev.mnt.dev.product}/queue/read_ahead_kb 128
+    write /sys/block/${dev.mnt.dev.vendor}/queue/read_ahead_kb 128
+    write /sys/block/${dev.mnt.dev.data}/queue/read_ahead_kb 128
+    write /sys/block/${dev.mnt.rootdisk.data}/queue/read_ahead_kb 128
