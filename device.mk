@@ -23,6 +23,7 @@ PRODUCT_PACKAGES += \
     FrameworksResDevice \
     LineageApertureAppDevice \
     LineagePlatformDevice \
+    SettingsResDevice \
     SystemUIResDevice \
     WifiResDevice
 
