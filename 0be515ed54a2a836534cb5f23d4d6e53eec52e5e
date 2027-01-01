@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b88b2780_6e2b3519",
+        "filename": "init/init.mmi.overlay.rc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 4550
+      },
+      "writtenOn": "2027-01-01T16:21:32Z",
+      "side": 1,
+      "message": "Uh is this even needed? The modules are laoded twice, and they are also already in modules.load",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 76
+      },
+      "revId": "0be515ed54a2a836534cb5f23d4d6e53eec52e5e",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
