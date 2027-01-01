@@ -22,6 +22,30 @@
       },
       "revId": "0be515ed54a2a836534cb5f23d4d6e53eec52e5e",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4739c8c1_e3a5fc7d",
+        "filename": "init/init.mmi.overlay.rc",
+        "patchSetId": 8
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 27312
+      },
+      "writtenOn": "2027-01-01T19:26:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b88b2780_6e2b3519",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 76
+      },
+      "revId": "0be515ed54a2a836534cb5f23d4d6e53eec52e5e",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
